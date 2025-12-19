@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .sidebar {
+            height: 100vh;
+            background: #0d6efd;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: white;
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .card-box {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar">
+            <h4 class="text-center mb-4">Admin Panel</h4>
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/projects">Projects</a>
+            <a href="/admin/clients">Clients</a>
+            <a href="/admin/contacts">Contacts</a>
+            <a href="/admin/subscribers">Subscribers</a>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-10 p-4">
+            <h2 class="mb-4">Dashboard Overview</h2>
+
+            <div class="row">
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-box p-3 text-center">
+                        <h5>Total Projects</h5>
+                        <h2>{{ mongo.db.projects.count_documents({}) }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-box p-3 text-center">
+                        <h5>Total Clients</h5>
+                        <h2>{{ mongo.db.clients.count_documents({}) }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-box p-3 text-center">
+                        <h5>Contact Queries</h5>
+                        <h2>{{ mongo.db.contacts.count_documents({}) }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-box p-3 text-center">
+                        <h5>Subscribers</h5>
+                        <h2>{{ mongo.db.subscribers.count_documents({}) }}</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card p-4 mt-4">
+                <h5>Welcome Admin 👋</h5>
+                <p class="text-muted">
+                    Use the sidebar to manage projects, clients, contact form responses
+                    and newsletter subscriptions.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

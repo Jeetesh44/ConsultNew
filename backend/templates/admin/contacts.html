@@ -1,0 +1,4 @@
+<h2>Contact Messages</h2>
+{% for c in contacts %}
+<p>{{ c.full_name }} | {{ c.email }} | {{ c.mobile }} | {{ c.city }}</p>
+{% endfor %}
